@@ -17,6 +17,54 @@ class ProjectCard extends StatelessWidget {
     required this.theme,
   });
 
+  Widget _buildBadge(PortfolioThemeData t) {
+    if (project.isAppIcon && project.projectImageUrl != null) {
+      return Image.asset(
+        project.projectImageUrl!,
+        height: 48,
+        width: 48,
+        fit: BoxFit.contain,
+        filterQuality: FilterQuality.medium,
+        errorBuilder: (context, error, stackTrace) {
+          return Icon(project.icon, color: t.textPrimary, size: 48);
+        },
+      );
+    }
+
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        gradient: project.gradient,
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: [
+          BoxShadow(
+            color: t.primary.withValues(alpha: 0.35),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: project.projectImageUrl != null
+          ? ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: Image.asset(
+                project.projectImageUrl!,
+                height: 26,
+                width: 26,
+                fit: BoxFit.contain,
+                errorBuilder: (context, error, stackTrace) {
+                  return Icon(
+                    project.icon,
+                    color: Colors.white,
+                    size: 24,
+                  );
+                },
+              ),
+            )
+          : Icon(project.icon, color: Colors.white, size: 24),
+    );
+  }
+
   void _openShowcase(BuildContext context) {
     showProjectShowcase(context, project: project, theme: theme);
   }
@@ -77,38 +125,7 @@ class ProjectCard extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        gradient: project.gradient,
-                        borderRadius: BorderRadius.circular(12),
-                        boxShadow: [
-                          BoxShadow(
-                            color: t.primary.withValues(alpha: 0.35),
-                            blurRadius: 12,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: project.projectImageUrl != null
-                          ? ClipRRect(
-                              borderRadius: BorderRadius.circular(6),
-                              child: Image.asset(
-                                project.projectImageUrl!,
-                                height: 26,
-                                width: 26,
-                                fit: BoxFit.contain,
-                                errorBuilder: (context, error, stackTrace) {
-                                  return Icon(
-                                    project.icon,
-                                    color: Colors.white,
-                                    size: 24,
-                                  );
-                                },
-                              ),
-                            )
-                          : Icon(project.icon, color: Colors.white, size: 24),
-                    ),
+                    _buildBadge(t),
                     Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 12,
