@@ -28,6 +28,14 @@ void main() {
       expect(cardFor('Papa Johns Ordering App'), findsOneWidget);
       expect(cardFor('GO Smart HR App'), findsOneWidget);
 
+      // The two newest apps come before every other project.
+      double top(String title) => tester.getTopLeft(cardFor(title)).dy;
+      for (final title in ['Papa Johns Ordering App', 'GO Smart HR App']) {
+        expect(top(title), lessThan(top('Step2English')));
+        expect(top(title), lessThan(top("Stack'd Burger POS & Ordering")));
+        expect(top(title), lessThan(top('Mostasmer')));
+      }
+
       await tester.pumpWidget(const SizedBox());
     });
   }
