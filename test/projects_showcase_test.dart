@@ -51,7 +51,10 @@ void main() {
 
       final project = tester.widget<ProjectCard>(cardFor(title)).project;
       expect(project.showcaseImages, hasLength(slides));
-      for (final path in project.showcaseImages) {
+      for (final path in [
+        project.projectImageUrl!,
+        ...project.showcaseImages,
+      ]) {
         expect((await rootBundle.load(path)).lengthInBytes, greaterThan(0));
       }
 

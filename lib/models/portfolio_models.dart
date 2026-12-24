@@ -12,6 +12,10 @@ class Project {
   final String? appStoreUrl;
   final String? playStoreUrl;
   final String? projectImageUrl;
+
+  /// True when the image is a complete app icon with its own background, so it
+  /// replaces the gradient badge instead of sitting inside it.
+  final bool isAppIcon;
   final List<String> highlights;
 
   /// Showcase slides (16:9 assets). The first one is used as the card cover.
@@ -30,6 +34,7 @@ class Project {
     this.appStoreUrl,
     this.playStoreUrl,
     this.projectImageUrl,
+    this.isAppIcon = false,
     this.showcaseImages = const [],
   });
 }

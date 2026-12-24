@@ -828,6 +828,8 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
         tag: 'Food Ordering',
         description: 'Pizza ordering app for the Egyptian market, covering the full journey from browsing deals and customizing a pizza to reordering and finding the nearest branch.',
         icon: Icons.local_pizza_rounded,
+        projectImageUrl: 'assets/images/papa_johns_logo.png',
+        isAppIcon: true,
         gradient: theme.primaryGradient,
         highlights: const [
           'Step-by-step pizza customization with required size and crust choices and removable toppings.',
@@ -845,6 +847,8 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
         tag: 'HR Self-Service',
         description: 'Employee self-service app that brings attendance, leave, requests, tasks, and payslips together in one place.',
         icon: Icons.badge_rounded,
+        projectImageUrl: 'assets/images/go_smart_logo.png',
+        isAppIcon: true,
         gradient: theme.accentGradient,
         highlights: const [
           'QR code attendance with separate company and home modes, plus hours logged today.',
