@@ -61,6 +61,8 @@ flutter:
 
   assets:
     - assets/images/
+    - assets/images/papa_johns/
+    - assets/images/go_smart_hr/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/portfolio_models.dart';
 import '../theme/app_theme.dart';
 import 'hover_card.dart';
+import 'showcase_viewer.dart';
 
 class ProjectCard extends StatelessWidget {
   final Project project;
@@ -15,6 +16,10 @@ class ProjectCard extends StatelessWidget {
     required this.onLaunchUrl,
     required this.theme,
   });
+
+  void _openShowcase(BuildContext context) {
+    showProjectShowcase(context, project: project, theme: theme);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +45,28 @@ class ProjectCard extends StatelessWidget {
               ),
             ),
           ),
+
+          // Showcase cover, opens the gallery
+          if (project.showcaseImages.isNotEmpty)
+            Semantics(
+              button: true,
+              label: 'View ${project.title} screens',
+              child: MouseRegion(
+                cursor: SystemMouseCursors.click,
+                child: GestureDetector(
+                  onTap: () => _openShowcase(context),
+                  child: AspectRatio(
+                    aspectRatio: 16 / 9,
+                    child: Image.asset(
+                      project.showcaseImages.first,
+                      fit: BoxFit.cover,
+                      filterQuality: FilterQuality.medium,
+                      excludeFromSemantics: true,
+                    ),
+                  ),
+                ),
+              ),
+            ),
 
           Padding(
             padding: const EdgeInsets.all(24.0),
@@ -225,6 +252,17 @@ class ProjectCard extends StatelessWidget {
                         isPrimary:
                             project.playStoreUrl == null &&
                             project.appStoreUrl == null,
+                        theme: t,
+                      ),
+                    if (project.showcaseImages.isNotEmpty)
+                      _CardActionButton(
+                        icon: Icons.photo_library_rounded,
+                        label: 'View Screens',
+                        onTap: () => _openShowcase(context),
+                        isPrimary:
+                            project.playStoreUrl == null &&
+                            project.appStoreUrl == null &&
+                            project.liveUrl == null,
                         theme: t,
                       ),
                     if (project.githubUrl != null)

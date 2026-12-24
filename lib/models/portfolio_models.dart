@@ -14,6 +14,9 @@ class Project {
   final String? projectImageUrl;
   final List<String> highlights;
 
+  /// Showcase slides (16:9 assets). The first one is used as the card cover.
+  final List<String> showcaseImages;
+
   const Project({
     required this.title,
     required this.tag,
@@ -27,6 +30,7 @@ class Project {
     this.appStoreUrl,
     this.playStoreUrl,
     this.projectImageUrl,
+    this.showcaseImages = const [],
   });
 }
 
