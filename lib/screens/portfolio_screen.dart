@@ -824,6 +824,40 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
   Widget _buildFeaturedProjects(PortfolioThemeData theme) {
     final projects = [
       Project(
+        title: 'Papa Johns Ordering App',
+        tag: 'Food Ordering',
+        description: 'Pizza ordering app for the Egyptian market, covering the full journey from browsing deals and customizing a pizza to reordering and finding the nearest branch.',
+        icon: Icons.local_pizza_rounded,
+        gradient: theme.primaryGradient,
+        highlights: const [
+          'Step-by-step pizza customization with required size and crust choices and removable toppings.',
+          'Filterable menu with favorites, discounts, and add to cart straight from the list.',
+          'Map-based store finder with search by area, branch, or address and current-location lookup.',
+        ],
+        technologies: const ['Flutter', 'Google Maps', 'Geolocation'],
+        showcaseImages: [
+          for (var i = 1; i <= 9; i++)
+            'assets/images/papa_johns/${i.toString().padLeft(2, '0')}.jpg',
+        ],
+      ),
+      Project(
+        title: 'GO Smart HR App',
+        tag: 'HR Self-Service',
+        description: 'Employee self-service app that brings attendance, leave, requests, tasks, and payslips together in one place.',
+        icon: Icons.badge_rounded,
+        gradient: theme.accentGradient,
+        highlights: const [
+          'QR code attendance with separate company and home modes, plus hours logged today.',
+          'Time off, permission, remote work, expense, and overtime requests with approval status.',
+          'Monthly time sheets, detailed payslips, and performance ratings.',
+        ],
+        technologies: const ['Flutter', 'QR Code Scanning'],
+        showcaseImages: [
+          for (var i = 1; i <= 11; i++)
+            'assets/images/go_smart_hr/${i.toString().padLeft(2, '0')}.jpg',
+        ],
+      ),
+      Project(
         title: 'Stack\'d Burger POS & Ordering',
         tag: 'Mobile & POS Engine',
         description: 'Complete location-aware food ordering app and restaurant POS system with dynamic regional menus and secure digital checkout.',
@@ -912,40 +946,6 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
           'ESC/POS',
         ],
         githubUrl: 'https://github.com/MahmoudEzzat6',
-      ),
-      Project(
-        title: 'Papa Johns Ordering App',
-        tag: 'Food Ordering',
-        description: 'Pizza ordering app for the Egyptian market, covering the full journey from browsing deals and customizing a pizza to reordering and finding the nearest branch.',
-        icon: Icons.local_pizza_rounded,
-        gradient: theme.primaryGradient,
-        highlights: const [
-          'Step-by-step pizza customization with required size and crust choices and removable toppings.',
-          'Filterable menu with favorites, discounts, and add to cart straight from the list.',
-          'Map-based store finder with search by area, branch, or address and current-location lookup.',
-        ],
-        technologies: const ['Flutter', 'Google Maps', 'Geolocation'],
-        showcaseImages: [
-          for (var i = 1; i <= 9; i++)
-            'assets/images/papa_johns/${i.toString().padLeft(2, '0')}.jpg',
-        ],
-      ),
-      Project(
-        title: 'GO Smart HR App',
-        tag: 'HR Self-Service',
-        description: 'Employee self-service app that brings attendance, leave, requests, tasks, and payslips together in one place.',
-        icon: Icons.badge_rounded,
-        gradient: theme.accentGradient,
-        highlights: const [
-          'QR code attendance with separate company and home modes, plus hours logged today.',
-          'Time off, permission, remote work, expense, and overtime requests with approval status.',
-          'Monthly time sheets, detailed payslips, and performance ratings.',
-        ],
-        technologies: const ['Flutter', 'QR Code Scanning'],
-        showcaseImages: [
-          for (var i = 1; i <= 11; i++)
-            'assets/images/go_smart_hr/${i.toString().padLeft(2, '0')}.jpg',
-        ],
       ),
     ];
 
